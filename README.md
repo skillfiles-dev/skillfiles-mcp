@@ -133,6 +133,8 @@ Each one holds the MCP address and some descriptive text, and nothing else.
 - [Listing text for directories (`/listing.md`)](https://skillfiles.dev/listing.md)
 - [Pricing](https://skillfiles.dev/pricing)
 - [Privacy policy](https://skillfiles.dev/legal/privacy)
+- [Terms](https://skillfiles.dev/legal/terms)
+- Support: [support@skillfiles.dev](mailto:support@skillfiles.dev)
 
 ## Licence
 
