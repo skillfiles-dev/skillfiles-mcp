@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skillfiles": {
+      "type": "http",
+      "url": "https://app.skillfiles.dev/mcp"
+    }
+  }
+}

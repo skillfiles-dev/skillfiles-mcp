@@ -1,0 +1,13 @@
+{
+  "name": "skillfiles",
+  "displayName": "Skillfiles",
+  "version": "1.0.0",
+  "description": "A private library of reusable skills for coding agents, served over MCP with OAuth.",
+  "author": {
+    "name": "Skillfiles"
+  },
+  "homepage": "https://skillfiles.dev",
+  "repository": "https://github.com/skillfiles-dev/skillfiles-mcp",
+  "license": "MIT",
+  "keywords": ["skills", "agent-skills", "mcp", "library", "oauth"]
+}

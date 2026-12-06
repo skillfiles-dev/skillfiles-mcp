@@ -1,0 +1,10 @@
+{
+  "name": "skillfiles",
+  "version": "1.0.0",
+  "description": "A private library of reusable skills for coding agents, served over MCP with OAuth.",
+  "mcpServers": {
+    "skillfiles": {
+      "httpUrl": "https://app.skillfiles.dev/mcp"
+    }
+  }
+}

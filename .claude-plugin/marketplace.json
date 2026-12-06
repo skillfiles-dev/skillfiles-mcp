@@ -1,0 +1,15 @@
+{
+  "name": "skillfiles",
+  "description": "Skillfiles: a private library of reusable skills for coding agents.",
+  "owner": {
+    "name": "Skillfiles",
+    "url": "https://skillfiles.dev"
+  },
+  "plugins": [
+    {
+      "name": "skillfiles",
+      "source": "./",
+      "description": "A private library of reusable skills for coding agents, served over MCP with OAuth."
+    }
+  ]
+}
