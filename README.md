@@ -1,0 +1,139 @@
+# Skillfiles
+
+Skillfiles is a private library for your own Agent Skills. You connect your coding agents to it over MCP, and they use it to search, read, write and delete skills. A procedure you save once is then available to every agent you connect, in any project, with version history and an optional review step for changes your agents make. You never manage skill files by hand: you ask your agent, and it works through the library.
+
+This repository holds only the files that directories and clients need to list Skillfiles: install links, plugin manifests and connection instructions. The Skillfiles service itself is not open source and its code is not in this repository.
+
+The MCP address is:
+
+```
+https://app.skillfiles.dev/mcp
+```
+
+It uses Streamable HTTP and OAuth, so there are no keys to copy. You need a Skillfiles account first ([create one here](https://app.skillfiles.dev/create-account)). When you add the address to a client, the client opens your browser, you check which client is asking, and you choose **Approve**.
+
+## Connect a client
+
+Claude Code and Codex are the two clients we have tested ourselves, and their commands below are the ones the Skillfiles documentation publishes. The others support remote MCP servers with OAuth, so they should connect the same way, and the steps below follow each client's own documentation, but we have not run them ourselves.
+
+### Claude Code
+
+```sh
+claude mcp add --transport http --scope user skillfiles https://app.skillfiles.dev/mcp
+claude mcp login skillfiles
+```
+
+The first command adds the library for every project on this machine. The second opens your browser to approve Claude Code. Inside a session you can instead type `/mcp`, choose `skillfiles` and pick **Authenticate**. With no browser on the machine (over SSH, for example) run `claude mcp login skillfiles --no-browser`, open the address it prints on any machine, and paste back the address your browser lands on. To check, run `claude mcp list`: the `skillfiles` line should end `✔ Connected`.
+
+This repository is also a Claude Code plugin that adds the same server. To install it instead of running the command above, run this in a Claude Code session (version 2.1.275 or later):
+
+```
+/plugin install skillfiles --marketplace skillfiles-dev/skillfiles-mcp
+```
+
+Use either the command or the plugin, not both, or the library will appear twice.
+
+### Codex
+
+```sh
+codex mcp add skillfiles --url https://app.skillfiles.dev/mcp
+codex mcp login skillfiles
+```
+
+`codex mcp add` may start the browser sign-in itself. If it does, you don't need the second command. With no browser, add `--no-browser` to the login command and follow the same steps as above.
+
+### Cursor
+
+[Add Skillfiles to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=skillfiles&config=eyJ1cmwiOiJodHRwczovL2FwcC5za2lsbGZpbGVzLmRldi9tY3AifQ%3D%3D)
+
+GitHub may not make a `cursor://` link clickable. If this one doesn't respond, copy it from the source of this file, or add the server by hand under **Settings → MCP** (or in `~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "skillfiles": {
+      "url": "https://app.skillfiles.dev/mcp"
+    }
+  }
+}
+```
+
+Cursor then asks you to sign in. The link's `config` value is the base64 encoding of `{"url":"https://app.skillfiles.dev/mcp"}`.
+
+### VS Code
+
+Run this in a terminal, or use **Chat: Open Customizations → MCP Servers → Add Server**, choose **HTTP**, and enter the address above with the name `skillfiles`:
+
+```sh
+code --add-mcp '{"name":"skillfiles","type":"http","url":"https://app.skillfiles.dev/mcp"}'
+```
+
+VS Code starts the OAuth sign-in the first time it connects to the server.
+
+### Kiro
+
+[Add Skillfiles to Kiro](https://kiro.dev/launch/mcp/add?name=skillfiles&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.skillfiles.dev%2Fmcp%22%7D)
+
+Or add it by hand to `~/.kiro/settings/mcp.json` (or `.kiro/settings/mcp.json` in a workspace):
+
+```json
+{
+  "mcpServers": {
+    "skillfiles": {
+      "url": "https://app.skillfiles.dev/mcp"
+    }
+  }
+}
+```
+
+Kiro runs the browser sign-in for remote servers that need OAuth.
+
+### Gemini CLI
+
+This repository is a Gemini CLI extension (`gemini-extension.json`):
+
+```sh
+gemini extensions install https://github.com/skillfiles-dev/skillfiles-mcp
+```
+
+Or add the server directly with `gemini mcp add --transport http skillfiles https://app.skillfiles.dev/mcp`. Start the sign-in from inside Gemini CLI with `/mcp auth skillfiles`.
+
+### claude.ai
+
+1. Open **Customize → Connectors**, choose **+ Add**, then **Add custom connector**. On a Team or Enterprise plan, an owner does this under **Organization settings → Connectors** (**Add**, then **Custom**, then **Web**).
+2. Enter `https://app.skillfiles.dev/mcp` as the server URL, choose OAuth as the sign-in method, and click **Add**.
+3. Approve the connection in the browser window that opens.
+
+### ChatGPT
+
+1. On the web, go to [ChatGPT Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**.
+2. Enter a name, enter `https://app.skillfiles.dev/mcp` as the server URL, and choose OAuth for authentication.
+3. Accept the risk warning, select **Create as a plugin**, then install it. Type `@` in a prompt to use it.
+
+Which ChatGPT plans can add a custom MCP server depends on OpenAI's current rules and your workspace's settings, so check your plan if the option is missing.
+
+### Any other client
+
+Add a remote MCP server of type Streamable HTTP at `https://app.skillfiles.dev/mcp` and start the client's OAuth sign-in.
+
+## Files in this repository
+
+| File | Used by |
+| --- | --- |
+| `.claude-plugin/plugin.json`, `.mcp.json`, `.claude-plugin/marketplace.json` | Claude Code plugin, and the one-plugin marketplace that installs it |
+| `.cursor-plugin/plugin.json`, `mcp.json` | Cursor plugin |
+| `gemini-extension.json` | Gemini CLI extension |
+
+Each one holds the MCP address and some descriptive text, and nothing else.
+
+## More
+
+- [Documentation](https://skillfiles.dev/docs)
+- [Security](https://skillfiles.dev/security)
+- [Listing text for directories (`/listing.md`)](https://skillfiles.dev/listing.md)
+- [Pricing](https://skillfiles.dev/pricing)
+- [Privacy policy](https://skillfiles.dev/legal/privacy)
+
+## Licence
+
+The files in this repository are released under the [MIT licence](LICENSE). The licence covers these files only. It does not cover the Skillfiles service, its source code, its name or its logo.
