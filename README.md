@@ -121,7 +121,8 @@ Add a remote MCP server of type Streamable HTTP at `https://app.skillfiles.dev/m
 | File | Used by |
 | --- | --- |
 | `.claude-plugin/plugin.json`, `.mcp.json`, `.claude-plugin/marketplace.json` | Claude Code plugin, and the one-plugin marketplace that installs it |
-| `.cursor-plugin/plugin.json`, `mcp.json` | Cursor plugin |
+| `.cursor-plugin/plugin.json` | Cursor plugin (the MCP address is inside the manifest) |
+| `plugin.json`, `mcp.json` | [Agent Plugins](https://agent-plugins.org) format, used by GitHub Copilot |
 | `gemini-extension.json` | Gemini CLI extension |
 
 Each one holds the MCP address and some descriptive text, and nothing else.
