@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "skillfiles",
+  "version": "1.0.1",
+  "description": "A private library of reusable skills for coding agents, served over MCP with OAuth.",
+  "author": {
+    "name": "Skillfiles",
+    "url": "https://skillfiles.dev"
+  },
+  "homepage": "https://skillfiles.dev",
+  "repository": "https://github.com/skillfiles-dev/skillfiles-mcp",
+  "license": "MIT",
+  "keywords": ["skills", "agent-skills", "mcp", "library", "oauth"]
+}

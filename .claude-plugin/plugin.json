@@ -1,7 +1,7 @@
 {
   "name": "skillfiles",
   "displayName": "Skillfiles",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A private library of reusable skills for coding agents, served over MCP with OAuth.",
   "author": {
     "name": "Skillfiles",
