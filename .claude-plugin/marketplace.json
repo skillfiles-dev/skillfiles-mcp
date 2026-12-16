@@ -1,6 +1,6 @@
 {
   "name": "skillfiles",
-  "description": "Skillfiles: a private library of reusable skills for coding agents.",
+  "description": "Skillfiles brings your agent skills and workflows together.",
   "owner": {
     "name": "Skillfiles",
     "url": "https://skillfiles.dev"
@@ -9,7 +9,7 @@
     {
       "name": "skillfiles",
       "source": "./",
-      "description": "A private library of reusable skills for coding agents, served over MCP with OAuth."
+      "description": "Use versioned skills and guide agent workflows across coding tools over MCP with OAuth."
     }
   ]
 }
