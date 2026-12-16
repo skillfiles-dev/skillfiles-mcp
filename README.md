@@ -1,6 +1,14 @@
 # Skillfiles
 
-Skillfiles is a private library for your own Agent Skills. You connect your coding agents to it over MCP, and they use it to search, read, write and delete skills. A procedure you save once is then available to every agent you connect, in any project, with version history and an optional review step for changes your agents make. You never manage skill files by hand: you ask your agent, and it works through the library.
+**Bring your own agent. Your skills and workflows, all in one place.**
+
+Keep a pull request checklist in your remote Skillfiles library. Use it from Claude Code or Codex on another machine. Global skills travel between projects, and named projects let you keep specific procedures separate. Skills are private by default. Agent writes take effect immediately, even with review on. Inspect the diff, review security findings and restore an earlier version. Checks can miss problems.
+
+Ask your connected agent to run that checklist as a [workflow](https://skillfiles.dev/docs/workflows). Follow its progress on the board and answer a question about a missing retry test. Your agent picks up replies and requests to retry or stop when it checks in. Skillfiles cannot wake the agent or schedule a job.
+
+You can also [browse public skills](https://app.skillfiles.dev/skills?scope=public). Ask your agent to show you the publisher, licence, version and checks before using one for a single task. Keep a copy to adapt it or run it as a workflow. Optional suggestions after a library miss are off by default. Enabling them allows an extra search that counts towards your allowances. The agent should still ask before loading instructions.
+
+Plugin versions identify these connector files. The [MCP interface](https://skillfiles.dev/capabilities.json) is versioned independently.
 
 This repository holds only the files that directories and clients need to list Skillfiles: install links, plugin manifests and connection instructions. The Skillfiles service itself is not open source and its code is not in this repository.
 
