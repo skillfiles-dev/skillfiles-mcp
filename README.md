@@ -145,7 +145,7 @@ Each one holds the MCP address and some descriptive text, and nothing else.
 - [Pricing](https://skillfiles.io/pricing)
 - [Privacy policy](https://skillfiles.io/legal/privacy)
 - [Terms](https://skillfiles.io/legal/terms)
-- Support: [support@skillfiles.dev](mailto:support@skillfiles.dev)
+- Support: [support@skillfiles.io](mailto:support@skillfiles.io)
 
 ## Licence
 
