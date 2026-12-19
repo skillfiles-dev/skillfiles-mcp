@@ -46,11 +46,11 @@ Use either the command or the plugin, not both, or the library will appear twice
 ### Codex
 
 ```sh
-codex mcp add skillfiles --url https://skillfiles.io/mcp
-codex mcp login skillfiles
+codex mcp add skillfiles --url https://skillfiles.io/mcp --oauth-client-registration dcr
+codex mcp login skillfiles --oauth-client-registration dcr
 ```
 
-`codex mcp add` may start the browser sign-in itself. If it does, you don't need the second command. With no browser, add `--no-browser` to the login command and follow the same steps as above.
+The first command can open the browser. If you already added the server, or see Skills without an approval request, use the second command. It asks for a fresh registration. Approve Codex, wait for the terminal to report success and check that `codex mcp list` shows `OAuth` beside `https://skillfiles.io/mcp`. Restart Codex to load the tools. With no browser, add `--no-browser` to the login command and follow the same steps as above.
 
 ### Cursor
 
