@@ -4,21 +4,23 @@
 
 Keep a pull request checklist in your remote Skillfiles library. Use it from Claude Code or Codex on another machine. Global skills travel between projects, and named projects let you keep specific procedures separate. Skills are private by default. Agent writes take effect immediately, even with review on. Inspect the diff, review security findings and restore an earlier version. Checks can miss problems.
 
-Ask your connected agent to run that checklist as a [workflow](https://skillfiles.dev/docs/workflows). Follow its progress on the board and answer a question about a missing retry test. Your agent picks up replies and requests to retry or stop when it checks in. Skillfiles cannot wake the agent or schedule a job.
+Ask your connected agent to run that checklist as a [workflow](https://skillfiles.io/product#workflows). Follow its progress on the board and answer a question about a missing retry test. Your agent picks up replies and requests to retry or stop when it checks in. Skillfiles cannot wake the agent or schedule a job.
 
-You can also [browse public skills](https://app.skillfiles.dev/skills?scope=public). Ask your agent to show you the publisher, licence, version and checks before using one for a single task. Keep a copy to adapt it or run it as a workflow. Optional suggestions after a library miss are off by default. Enabling them allows an extra search that counts towards your allowances. The agent should still ask before loading instructions.
+You can also [browse public skills](https://skillfiles.io/public). Ask your agent to show you the publisher, licence, version and checks before using one for a single task. Keep a copy to adapt it or run it as a workflow. Optional suggestions after a library miss are off by default. Enabling them allows an extra search that counts towards your allowances. The agent should still ask before loading instructions.
 
-Plugin versions identify these connector files. The [MCP interface](https://skillfiles.dev/capabilities.json) is versioned independently.
+Plugin versions identify these connector files. The [MCP interface](https://skillfiles.io/capabilities.json) is versioned independently.
 
 This repository holds only the files that directories and clients need to list Skillfiles: install links, plugin manifests and connection instructions. The Skillfiles service itself is not open source and its code is not in this repository.
 
 The MCP address is:
 
 ```
-https://app.skillfiles.dev/mcp
+https://skillfiles.io/mcp
 ```
 
-It uses Streamable HTTP and OAuth, so there are no keys to copy. You need a Skillfiles account first ([create one here](https://app.skillfiles.dev/create-account)). When you add the address to a client, the client opens your browser, you check which client is asking, and you choose **Approve**.
+It uses Streamable HTTP and OAuth, so there are no keys to copy. You need a Skillfiles account first ([create one here](https://skillfiles.io/create-account)). When you add the address to a client, the client opens your browser, you check which client is asking, and you choose **Approve**.
+
+If you connected before the move to skillfiles.io, update the server address in your client and sign in again. Your existing account and library stay the same.
 
 ## Connect a client
 
@@ -27,7 +29,7 @@ Claude Code and Codex are the two clients we have tested ourselves, and their co
 ### Claude Code
 
 ```sh
-claude mcp add --transport http --scope user skillfiles https://app.skillfiles.dev/mcp
+claude mcp add --transport http --scope user skillfiles https://skillfiles.io/mcp
 claude mcp login skillfiles
 ```
 
@@ -44,7 +46,7 @@ Use either the command or the plugin, not both, or the library will appear twice
 ### Codex
 
 ```sh
-codex mcp add skillfiles --url https://app.skillfiles.dev/mcp
+codex mcp add skillfiles --url https://skillfiles.io/mcp
 codex mcp login skillfiles
 ```
 
@@ -52,7 +54,7 @@ codex mcp login skillfiles
 
 ### Cursor
 
-[Add Skillfiles to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=skillfiles&config=eyJ1cmwiOiJodHRwczovL2FwcC5za2lsbGZpbGVzLmRldi9tY3AifQ%3D%3D)
+[Add Skillfiles to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=skillfiles&config=eyJ1cmwiOiJodHRwczovL3NraWxsZmlsZXMuaW8vbWNwIn0%3D)
 
 GitHub may not make a `cursor://` link clickable. If this one doesn't respond, copy it from the source of this file, or add the server by hand under **Settings → MCP** (or in `~/.cursor/mcp.json`):
 
@@ -60,27 +62,27 @@ GitHub may not make a `cursor://` link clickable. If this one doesn't respond, c
 {
   "mcpServers": {
     "skillfiles": {
-      "url": "https://app.skillfiles.dev/mcp"
+      "url": "https://skillfiles.io/mcp"
     }
   }
 }
 ```
 
-Cursor then asks you to sign in. The link's `config` value is the base64 encoding of `{"url":"https://app.skillfiles.dev/mcp"}`.
+Cursor then asks you to sign in. The link's `config` value is the base64 encoding of `{"url":"https://skillfiles.io/mcp"}`.
 
 ### VS Code
 
 Run this in a terminal, or use **Chat: Open Customizations → MCP Servers → Add Server**, choose **HTTP**, and enter the address above with the name `skillfiles`:
 
 ```sh
-code --add-mcp '{"name":"skillfiles","type":"http","url":"https://app.skillfiles.dev/mcp"}'
+code --add-mcp '{"name":"skillfiles","type":"http","url":"https://skillfiles.io/mcp"}'
 ```
 
 VS Code starts the OAuth sign-in the first time it connects to the server.
 
 ### Kiro
 
-[Add Skillfiles to Kiro](https://kiro.dev/launch/mcp/add?name=skillfiles&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.skillfiles.dev%2Fmcp%22%7D)
+[Add Skillfiles to Kiro](https://kiro.dev/launch/mcp/add?name=skillfiles&config=%7B%22url%22%3A%22https%3A%2F%2Fskillfiles.io%2Fmcp%22%7D)
 
 Or add it by hand to `~/.kiro/settings/mcp.json` (or `.kiro/settings/mcp.json` in a workspace):
 
@@ -88,7 +90,7 @@ Or add it by hand to `~/.kiro/settings/mcp.json` (or `.kiro/settings/mcp.json` i
 {
   "mcpServers": {
     "skillfiles": {
-      "url": "https://app.skillfiles.dev/mcp"
+      "url": "https://skillfiles.io/mcp"
     }
   }
 }
@@ -104,25 +106,25 @@ This repository is a Gemini CLI extension (`gemini-extension.json`):
 gemini extensions install https://github.com/skillfiles-dev/skillfiles-mcp
 ```
 
-Or add the server directly with `gemini mcp add --transport http skillfiles https://app.skillfiles.dev/mcp`. Start the sign-in from inside Gemini CLI with `/mcp auth skillfiles`.
+Or add the server directly with `gemini mcp add --transport http skillfiles https://skillfiles.io/mcp`. Start the sign-in from inside Gemini CLI with `/mcp auth skillfiles`.
 
 ### claude.ai
 
 1. Open **Customize → Connectors**, choose **+ Add**, then **Add custom connector**. On a Team or Enterprise plan, an owner does this under **Organization settings → Connectors** (**Add**, then **Custom**, then **Web**).
-2. Enter `https://app.skillfiles.dev/mcp` as the server URL, choose OAuth as the sign-in method, and click **Add**.
+2. Enter `https://skillfiles.io/mcp` as the server URL, choose OAuth as the sign-in method, and click **Add**.
 3. Approve the connection in the browser window that opens.
 
 ### ChatGPT
 
 1. On the web, go to [ChatGPT Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**.
-2. Enter a name, enter `https://app.skillfiles.dev/mcp` as the server URL, and choose OAuth for authentication.
+2. Enter a name, enter `https://skillfiles.io/mcp` as the server URL, and choose OAuth for authentication.
 3. Accept the risk warning, select **Create as a plugin**, then install it. Type `@` in a prompt to use it.
 
 Which ChatGPT plans can add a custom MCP server depends on OpenAI's current rules and your workspace's settings, so check your plan if the option is missing.
 
 ### Any other client
 
-Add a remote MCP server of type Streamable HTTP at `https://app.skillfiles.dev/mcp` and start the client's OAuth sign-in.
+Add a remote MCP server of type Streamable HTTP at `https://skillfiles.io/mcp` and start the client's OAuth sign-in.
 
 ## Files in this repository
 
@@ -137,13 +139,13 @@ Each one holds the MCP address and some descriptive text, and nothing else.
 
 ## More
 
-- [Documentation](https://skillfiles.dev/docs)
-- [Security](https://skillfiles.dev/security)
-- [Listing text for directories (`/listing.md`)](https://skillfiles.dev/listing.md)
-- [Pricing](https://skillfiles.dev/pricing)
-- [Privacy policy](https://skillfiles.dev/legal/privacy)
-- [Terms](https://skillfiles.dev/legal/terms)
-- Support: [support@skillfiles.dev](mailto:support@skillfiles.dev)
+- [Documentation](https://skillfiles.io/docs)
+- [Security](https://skillfiles.io/security)
+- [Listing text for directories (`/listing.md`)](https://skillfiles.io/listing.md)
+- [Pricing](https://skillfiles.io/pricing)
+- [Privacy policy](https://skillfiles.io/legal/privacy)
+- [Terms](https://skillfiles.io/legal/terms)
+- Support: [support@skillfiles.io](mailto:support@skillfiles.io)
 
 ## Licence
 
