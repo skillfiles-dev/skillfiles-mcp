@@ -3,7 +3,7 @@
   "mcpServers": {
     "skillfiles": {
       "type": "streamable-http",
-      "url": "https://app.skillfiles.dev/mcp"
+      "url": "https://skillfiles.io/mcp"
     }
   }
 }

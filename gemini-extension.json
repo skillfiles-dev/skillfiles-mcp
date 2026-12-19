@@ -1,10 +1,10 @@
 {
   "name": "skillfiles",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Use versioned skills and guide agent workflows across coding tools over MCP with OAuth.",
   "mcpServers": {
     "skillfiles": {
-      "httpUrl": "https://app.skillfiles.dev/mcp"
+      "httpUrl": "https://skillfiles.io/mcp"
     }
   }
 }

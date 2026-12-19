@@ -1,18 +1,18 @@
 {
   "name": "skillfiles",
   "displayName": "Skillfiles",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Use versioned skills and guide agent workflows across coding tools over MCP with OAuth.",
   "author": {
     "name": "Skillfiles"
   },
-  "homepage": "https://skillfiles.dev",
+  "homepage": "https://skillfiles.io",
   "repository": "https://github.com/skillfiles-dev/skillfiles-mcp",
   "license": "MIT",
   "keywords": ["skills", "agent-skills", "mcp", "workflows", "library", "oauth"],
   "mcpServers": {
     "skillfiles": {
-      "url": "https://app.skillfiles.dev/mcp"
+      "url": "https://skillfiles.io/mcp"
     }
   }
 }
