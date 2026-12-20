@@ -24,33 +24,83 @@ If you connected before the move to skillfiles.io, update the server address in 
 
 ## Connect a client
 
-Claude Code and Codex are the two clients we have tested ourselves, and their commands below are the ones the Skillfiles documentation publishes. The others support remote MCP servers with OAuth, so they should connect the same way, and the steps below follow each client's own documentation, but we have not run them ourselves.
+Start in the app where you want to use Skillfiles. Check its existing connections for `https://skillfiles.io/mcp`. A plugin can add the same server as a manual installation, sometimes under a different name. Use the existing entry and approve it if prompted. If it points to an old address, correct it before signing in.
+
+Each app or profile that keeps its own credentials needs its own approval. Signing into the website lets you approve a client. The client must save that approval and renew it automatically.
+
+We have tested Claude Code and Codex. The steps for other clients follow their documentation. Availability depends on your client, plan and workspace settings.
+
+### Check the connection
+
+After approving, wait for the client to confirm success. Restart it or open a fresh chat with Skillfiles enabled. Ask it to run this check in that chat.
+
+> Use only this chat’s Skillfiles tools. Call read_skill for skill://skillfiles/skillfiles/SKILL.md, then list_projects, then search_skills for a release checklist. Reuse one session_id. Report which calls succeeded. An empty search is fine. Don’t write anything.
+
+If the tools are still loading, retry once after startup. If they are missing, check that this chat has access to the connection. Approve again only if that client asks you to sign in.
 
 ### Claude Code
 
-```sh
-claude mcp add --transport http --scope user skillfiles https://skillfiles.io/mcp
-claude mcp login skillfiles
-```
+Check `/mcp` first. The plugin typically appears as `plugin:skillfiles:skillfiles`. Select the entry pointing to `https://skillfiles.io/mcp` and choose **Authenticate** if needed. If another entry already supplies that address, use its name.
 
-The first command adds the library for every project on this machine. The second opens your browser to approve Claude Code. Inside a session you can instead type `/mcp`, choose `skillfiles` and pick **Authenticate**. With no browser on the machine (over SSH, for example) run `claude mcp login skillfiles --no-browser`, open the address it prints on any machine, and paste back the address your browser lands on. To check, run `claude mcp list`: the `skillfiles` line should end `✔ Connected`.
-
-This repository is also a Claude Code plugin that adds the same server. To install it instead of running the command above, run this in a Claude Code session (version 2.1.275 or later):
+If you have no entry, pick one installation method. To use the plugin, run this in a Claude Code session (version 2.1.275 or later), then check `/mcp`.
 
 ```
 /plugin install skillfiles --marketplace skillfiles-dev/skillfiles-mcp
 ```
 
-Use either the command or the plugin, not both, or the library will appear twice.
+For a direct installation across projects, run this in your terminal.
 
-### Codex
+```sh
+claude mcp add --transport http --scope user skillfiles https://skillfiles.io/mcp
+```
+
+If approval is needed, run `claude mcp login skillfiles` or use **Authenticate** in `/mcp`. Over SSH, add `--no-browser` to the login command. Open the link, then paste the address you land on back into the waiting terminal. [Check the connection](#check-the-connection).
+
+### Codex desktop
+
+Use the app’s MCP controls where available. Check `/mcp` for an existing connection, add `skillfiles` at `https://skillfiles.io/mcp` only if missing and approve from this app if prompted. The terminal can show `OAuth` while the desktop app uses a different credential store.
+
+If you cannot find these controls in ChatGPT for Mac, check the bundled version in Terminal.
+
+```sh
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex --version
+```
+
+The following commands apply to the Mac build with Codex `0.179.0-alpha.5.1` and separate credential storage. For other builds, use the app’s sign-in or ask your administrator. On that build, check the name and address first.
+
+```sh
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex --enable secret_auth_storage mcp list
+```
+
+Only if the address is missing, add it.
+
+```sh
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex --enable secret_auth_storage mcp add skillfiles --url https://skillfiles.io/mcp --oauth-client-registration dcr
+```
+
+If this opens the browser, approve once. Only if the app still needs approval, run the following command using the existing server name.
+
+```sh
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex --enable secret_auth_storage mcp login skillfiles --oauth-client-registration dcr
+```
+
+Wait for confirmation and [check the connection](#check-the-connection) in a fresh desktop chat.
+
+### Codex CLI
+
+Run `codex mcp list`. Only add the server if the address is missing.
 
 ```sh
 codex mcp add skillfiles --url https://skillfiles.io/mcp --oauth-client-registration dcr
+```
+
+If this opens your browser, approve Codex and wait for confirmation. Skip the next command on success. If sign-in is still needed, run it with the existing server name.
+
+```sh
 codex mcp login skillfiles --oauth-client-registration dcr
 ```
 
-The first command can open the browser. If you already added the server, or see Skills without an approval request, use the second command. It asks for a fresh registration. Approve Codex, wait for the terminal to report success and check that `codex mcp list` shows `OAuth` beside `https://skillfiles.io/mcp`. Restart Codex to load the tools. With no browser, add `--no-browser` to the login command and follow the same steps as above.
+Over SSH, add `--no-browser` to the login command. Follow the link and return the resulting address to the waiting terminal. The `OAuth` label is a local status. [Check the connection](#check-the-connection) in a new CLI session.
 
 ### Cursor
 
@@ -110,11 +160,15 @@ Or add the server directly with `gemini mcp add --transport http skillfiles http
 
 ### claude.ai
 
+If your workspace already lists Skillfiles, connect your own account, enable it in the chat and [check the connection](#check-the-connection). Otherwise follow these steps.
+
 1. Open **Customize → Connectors**, choose **+ Add**, then **Add custom connector**. On a Team or Enterprise plan, an owner does this under **Organization settings → Connectors** (**Add**, then **Custom**, then **Web**).
 2. Enter `https://skillfiles.io/mcp` as the server URL, choose OAuth as the sign-in method, and click **Add**.
 3. Approve the connection in the browser window that opens.
 
 ### ChatGPT
+
+If Skillfiles is available in your workspace, connect your own account, select it in a new chat and [check the connection](#check-the-connection). Otherwise, if allowed, add it once.
 
 1. On the web, go to [ChatGPT Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**.
 2. Enter a name, enter `https://skillfiles.io/mcp` as the server URL, and choose OAuth for authentication.
